@@ -38,7 +38,7 @@ create table if not exists public.nuguna_tickets (
   brand_fee_rate numeric(5,2) not null default 13.00
     check (brand_fee_rate >= 0 and brand_fee_rate <= 100),
   seller_commission_rate numeric(5,2) not null default 5.00
-    check (seller_commission_rate >= 0 and seller_commission_rate <= 6),
+    check (seller_commission_rate >= 0 and seller_commission_rate <= 8),
   valid_until timestamptz,
   redeemed_at timestamptz,
   refunded_at timestamptz,
@@ -155,7 +155,7 @@ begin
     raise exception 'amounts must be non-negative';
   end if;
   if p_brand_fee_rate < 0 or p_brand_fee_rate > 100
-     or p_seller_commission_rate < 0 or p_seller_commission_rate > 6 then
+     or p_seller_commission_rate < 0 or p_seller_commission_rate > 8 then
     raise exception 'commission rate is outside the supported policy range';
   end if;
   if not exists (
